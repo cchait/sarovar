@@ -1,6 +1,6 @@
 const { St, Clutter, GLib, Gio, Pango } = imports.gi;
 const Main = imports.ui.main;
-const { Declined, once, dayLink } = require("./declined");
+const { Declined, once, dayLink, tint } = require("./declined");
 
 // The calendar pop-up's left side: what is coming up over two weeks, or the chosen day, with a way into calls.
 const DAYS = 14, MOST = 9, SOON = 15 * 60;
@@ -25,7 +25,7 @@ class Agenda {
         this._on(applet.menu, "open-state-changed", (m, open) => { if (open) { quiet(); this.draw(); this._tick(); } });
         this.actor.connect("destroy", () => { this.dead = true; this._free(); });       // the calendar applet went away and took us with it
         // the dots under each date follow the same rule
-        let no = this.no; em.get_colors_for_date = function (d) { let c = Object.getPrototypeOf(this).get_colors_for_date.call(this, d); if (!c) return c; let l = this.events_by_date[midnight(GLib.DateTime.new_from_unix_local(d.getTime() / 1000)).to_unix()]; return l ? once(l.get_event_list().filter(e => !no.has(e.id))).map(e => e.color) : c; };
+        let no = this.no; em.get_colors_for_date = function (d) { let c = Object.getPrototypeOf(this).get_colors_for_date.call(this, d); if (!c) return c; let l = this.events_by_date[midnight(GLib.DateTime.new_from_unix_local(d.getTime() / 1000)).to_unix()]; return l ? once(l.get_event_list().filter(e => !no.has(e.id))).map(e => tint(e.color)) : c.map(tint); };
         this._keep(); this.draw(); this._dots();
     }
     _dots() { try { this.applet._calendar._update(false); } catch (e) {} }
@@ -73,7 +73,7 @@ class Agenda {
         return span + (e.end.to_unix() <= t ? "" : left <= 0 ? "  ·  now" : left < 60 ? `  ·  in ${left} min` : "");
     }
     _row(e, day, t) {
-        let r = new St.BoxLayout({ style_class: "sa-row" }), colour = /^#[0-9a-fA-F]{6}/.test(e.color || "") ? e.color.slice(0, 7) : "#dca27a", near = this._near(e, t);
+        let r = new St.BoxLayout({ style_class: "sa-row" }), colour = tint(e.color), near = this._near(e, t);
         let b = new St.Button({ style_class: "sa-event", reactive: true, track_hover: true, can_focus: true, x_fill: true, x_align: St.Align.START }), l = new St.BoxLayout({ style_class: "sa-event-in" }), txt = new St.BoxLayout({ vertical: true });
         l.add(new St.Bin({ style: `background-color: ${colour}; border-radius: 2px; width: 4px; min-height: 32px;` }), { y_align: St.Align.MIDDLE, y_fill: false });
         for (let [s, c] of [[e.summary || "Untitled", "sa-name"], [this._when(e, t), near ? "sa-when near" : "sa-when"]]) { let x = new St.Label({ text: s, style_class: c }); x.clutter_text.ellipsize = Pango.EllipsizeMode.END; txt.add(x); }

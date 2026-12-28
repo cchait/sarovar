@@ -20,7 +20,7 @@
   <sodipodi:namedview
      id="base"
      pagecolor="#ffffff"
-     bordercolor="#164b47"
+     bordercolor="#142f32"
      borderopacity="1.0"
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
@@ -43,7 +43,7 @@
      inkscape:bbox-nodes="true"
      inkscape:showpageshadow="2"
      inkscape:pagecheckerboard="0"
-     inkscape:deskcolor="#d3dfd7">
+     inkscape:deskcolor="#d6dcdc">
     <inkscape:grid
        type="xygrid"
        id="grid3040"
@@ -84,7 +84,7 @@
        style="fill:#000000;fill-opacity:1;opacity:0.5" />
     <rect
        rx="6"
-       style="opacity:1;fill:#0a2321;fill-opacity:1;stroke:#091e1c;stroke-width:0;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       style="opacity:1;fill:#0a1719;fill-opacity:1;stroke:#081415;stroke-width:0;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
        id="rect3812"
        width="37"
        height="198"

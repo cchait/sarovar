@@ -14,6 +14,15 @@ var once = function (list, get = (x) => x) {
 };
 var dayLink = (d, account) => d.format("https://calendar.google.com/calendar/r/day/%Y/%-m/%-d") + (account ? "?authuser=" + encodeURIComponent(account) : "");
 
+// A calendar's own colour, moved to the nearest one in the lake's palette: still told apart, never glaring.
+var tint = function (c) {
+    let m = /^#([0-9a-fA-F]{2})([0-9a-fA-F]{2})([0-9a-fA-F]{2})/.exec(c || ""); if (!m) return "#dca27a";
+    let [r, g, b] = m.slice(1).map(x => parseInt(x, 16) / 255), hi = Math.max(r, g, b), d = hi - Math.min(r, g, b); if (d < .08) return "#b5c7c0";
+    let h = 60 * (hi === r ? ((g - b) / d + 6) % 6 : hi === g ? (b - r) / d + 2 : (r - g) / d + 4);
+    for (let [to, x] of [[14, "#dd8a92"], [40, "#dca27a"], [68, "#e6cf9a"], [165, "#8fd3b6"], [232, "#74bfc9"], [290, "#b9a2d3"], [345, "#ecb3c4"]]) if (h < to) return x;
+    return "#dd8a92";
+};
+
 var Declined = class {
     constructor(changed) {
         this._gone = new Set(); this._kept = new Set(); this._read();

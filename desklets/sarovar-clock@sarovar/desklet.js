@@ -4,7 +4,7 @@ const AppletManager = imports.ui.appletManager;
 const Util = imports.misc.util;
 const PopupMenu = imports.ui.popupMenu;
 const Main = imports.ui.main;
-const { Declined, once, dayLink } = require("./declined");
+const { Declined, once, dayLink, tint } = require("./declined");
 const GOA = "org.gnome.OnlineAccounts", GOA_PATH = "/org/gnome/OnlineAccounts";
 
 const MAX_EVENTS = 4;
@@ -92,7 +92,7 @@ class SarovarClock extends Desklet.Desklet {
             .sort((a, b) => a.day - b.day || (b.allDay ? 1 : 0) - (a.allDay ? 1 : 0) || a.start.compare(b.start)).slice(0, MAX_EVENTS);
         for (let e of live) {
             let t = e.allDay ? "All day" : e.start.compare(now) <= 0 && e.day === 0 ? "Now" : e.start.format(h24 ? "%H:%M" : "%-I:%M %p");
-            rows.push([e.day ? `Tomorrow ${e.allDay ? "" : t}`.trim() : t, e.title || "Untitled", /^#[0-9a-fA-F]{6}/.test(e.color || "") ? e.color.slice(0, 7) : "#dca27a", e]);
+            rows.push([e.day ? `Tomorrow ${e.allDay ? "" : t}`.trim() : t, e.title || "Untitled", tint(e.color), e]);
         }
         let hint = !rows.length && this._google === false, sig = JSON.stringify([rows.map(r => [r[0], r[1], r[2], r[3].id, r[3].start.to_unix(), r[3].end.to_unix()]), hint, this._google]);
         if (sig === this._shown) return;

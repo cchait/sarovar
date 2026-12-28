@@ -63,7 +63,7 @@ def install(prompt):
         shutil.rmtree(dst, ignore_errors=True); shutil.copytree(f'{HERE}/{src}', dst)
     os.makedirs(STATE, exist_ok=True)
     if os.path.realpath(STATE) != HERE:
-        for f in ('sarovar.py', 'sky.py', 'terminal/prompt.sh', 'terminal/greet.py', 'browsers.py', 'gestures.py', 'gestures.sh', 'faster-start.sh'): shutil.copy(f'{HERE}/{f}', STATE)
+        for f in ('sarovar.py', 'sky.py', 'terminal/prompt.sh', 'terminal/greet.py', 'browsers.py', 'fonts.py', 'gestures.py', 'gestures.sh', 'faster-start.sh'): shutil.copy(f'{HERE}/{f}', STATE)
         shutil.copytree(f'{HERE}/terminal/lotus', STATE + '/lotus', dirs_exist_ok=True)
         os.makedirs(STATE + '/sky', exist_ok=True)
         for f in os.listdir(HERE + '/sky'): shutil.copy(f'{HERE}/sky/{f}', STATE + '/sky')
@@ -74,6 +74,7 @@ def install(prompt):
     sp.run([sys.executable, f'{DATA}/cinnamon/applets/{CONTROL}/daylight.py', 'icons'], check=True)
     ge = CONF + '/autostart/sarovar-gestures.desktop'; st.file(ge)      # waits quietly until gestures.sh has been run once
     open(ge, 'w').write(f'[Desktop Entry]\nType=Application\nName=Sarovar touchpad swipes\nComment=Three-finger swipes for workspaces and windows\nExec=/usr/bin/python3 "{STATE}/gestures.py"\n')
+    sp.run([sys.executable, STATE + '/fonts.py', 'on'])                       # good stand-ins for fonts websites ask for
     if not os.environ.get('REHEARSAL'): sp.run([sys.executable, STATE + '/browsers.py', 'apply'])
     sp.run([sys.executable, HERE + '/cursors.py'], check=True, stdout=sp.DEVNULL)
     ix = H + '/.icons/default/index.theme'
@@ -194,11 +195,11 @@ def install(prompt):
     if has('gnome-terminal'):
         L = TERM + 'profiles:/'; T = f'{L}:{PROFILE}/'
         old = gget('org.gnome.Terminal.ProfilesList', 'list')
-        P = {'visible-name': q('Sarovar'), 'use-theme-colors': 'false', 'use-theme-transparency': 'false', 'background-color': q('#072120'), 'foreground-color': q('#EEF3EC'), 'bold-color': q('#FFFFFF'),
-             'cursor-colors-set': 'true', 'cursor-background-color': q('#DCA27A'), 'cursor-foreground-color': q('#072120'), 'cursor-shape': q('ibeam'), 'cell-height-scale': '1.15', 'scrollbar-policy': q('never'),
+        P = {'visible-name': q('Sarovar'), 'use-theme-colors': 'false', 'use-theme-transparency': 'false', 'background-color': q('#071517'), 'foreground-color': q('#EEF3EC'), 'bold-color': q('#FFFFFF'),
+             'cursor-colors-set': 'true', 'cursor-background-color': q('#DCA27A'), 'cursor-foreground-color': q('#071517'), 'cursor-shape': q('ibeam'), 'cell-height-scale': '1.15', 'scrollbar-policy': q('never'),
              'use-transparent-background': 'true', 'background-transparency-percent': '9', 'highlight-colors-set': 'true', 'highlight-background-color': q('#7A4A33'), 'highlight-foreground-color': q('#FFFFFF'),
              'default-size-columns': '104', 'default-size-rows': '28',
-             'palette': arr('#123D3A #E07A86 #8FD3B6 #E8C08F #7FB8C4 #F2AEB5 #A6E3D2 #E4ECE7 #5F857C #F09AA4 #A9E5CB #F3D2AA #9CCFDA #F9C6C6 #C2F0E3 #FFFFFF'.split())}
+             'palette': arr('#11272A #E07A86 #8FD3B6 #E8C08F #7FB8C4 #F2AEB5 #A6E3D2 #E4ECE7 #5F857C #F09AA4 #A9E5CB #F3D2AA #9CCFDA #F9C6C6 #C2F0E3 #FFFFFF'.split())}
         if fonts('JetBrains Mono'): P.update({'use-system-font': 'false', 'font': q('JetBrains Mono Medium 12')})
         for k, v in P.items(): st.key(T + k, v)
         if PROFILE not in old: st.key(L + 'list', arr(old + [PROFILE]))
@@ -217,6 +218,7 @@ def uninstall():
     st = State()
     if not st.d['keys']: raise SystemExit('Sarovar is not installed for this user.')
     if os.path.exists(STATE + '/apps.py'): sp.run([sys.executable, STATE + '/apps.py', 'remove'])
+    if os.path.exists(STATE + '/fonts.py'): sp.run([sys.executable, STATE + '/fonts.py', 'off'])
     if os.path.exists(STATE + '/browsers.py') and not os.environ.get('REHEARSAL'): sp.run([sys.executable, STATE + '/browsers.py', 'remove'])
     sp.run(['pkill', '-u', str(os.getuid()), '-f', re.escape(STATE + '/gestures.py')])
     bar = f'{DATA}/cinnamon/applets/{CONTROL}/secondbar.py'

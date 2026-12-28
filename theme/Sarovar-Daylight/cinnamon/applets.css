@@ -25,7 +25,7 @@
 .sc-more { padding: 0 9px; border-radius: 13px; color: #225c56;  }
 .sc-more.small { padding: 7px;  }
 .sc-tile:active .sc-more { color: #593822; border-left: 1px solid rgba(255, 122, 31, 0.16);  }
-.sc-list { spacing: 1px; padding: 5px; border-radius: 14px; background-color: rgba(248, 251, 250, 0.56);  }
+.sc-list { spacing: 1px; padding: 5px; border-radius: 14px; background-color: rgba(250, 252, 251, 0.56);  }
 .sc-item { padding: 8px 10px; border-radius: 10px; color: #19433f;  }
 .sc-item:hover, .sc-item:focus { background-color: rgba(208, 131, 77, 0.18); color: #172b28;  }
 .sc-item-in { spacing: 11px;  }
@@ -38,7 +38,7 @@
 .sc-live { font-size: 9.5pt; color: #88202d; padding: 0 0 2px 44px;  }
 .sc-round { padding: 8px; border-radius: 12px; color: #19433f;  }
 .sc-round:hover, .sc-round:focus { background-color: rgba(208, 131, 77, 0.2); color: #172b28;  }
-.sc-seg { padding: 4px; spacing: 4px; border-radius: 14px; background-color: rgba(248, 251, 250, 0.56);  }
+.sc-seg { padding: 4px; spacing: 4px; border-radius: 14px; background-color: rgba(250, 252, 251, 0.56);  }
 .sc-seg-item { padding: 7px 4px; border-radius: 10px; color: #225c56; font-size: 9.5pt;  }
 .sc-seg-in { spacing: 7px;  }
 .sc-seg-item:hover { background-color: rgba(18, 49, 45, 0.07); color: #172b28;  }
@@ -48,7 +48,7 @@
 .sc-foot { spacing: 2px; padding: 8px 0 0 8px; border-top: 1px solid rgba(31, 83, 78, 0.13);  }
 .sc-dim { color: #225c56;  }
 .sc-foot-text { font-size: 10pt; color: #19433f; padding-left: 9px;  }
-#notification.sn-card { width: 384px; padding: 15px 14px 15px 16px; border-radius: 18px; border: 1px solid rgba(31, 83, 78, 0.2); background-color: rgba(240, 247, 243, 0.97); box-shadow: none; spacing-rows: 7px; spacing-columns: 13px; font-family: Inter, sans-serif; color: #12312d; margin-from-right-edge-of-screen: 16px;  }
+#notification.sn-card { width: 384px; padding: 15px 14px 15px 16px; border-radius: 18px; border: 1px solid rgba(31, 83, 78, 0.2); background-color: rgba(244, 249, 246, 0.97); box-shadow: none; spacing-rows: 7px; spacing-columns: 13px; font-family: Inter, sans-serif; color: #12312d; margin-from-right-edge-of-screen: 16px;  }
 #notification.sn-card.notification-with-image { min-height: 0;  }
 #notification.sn-card.sn-critical { border: 1px solid rgba(136, 32, 44, 0.75);  }
 .sn-head { spacing: 10px;  }
@@ -69,12 +69,12 @@
 #traycontainer #notification.sn-card { width: 350px; background-color: rgba(31, 83, 78, 0.075); border: 1px solid rgba(31, 83, 78, 0.12);  }
 #traycontainer #notification.sn-card:hover { background-color: rgba(31, 83, 78, 0.13);  }
 #traycontainer #notification.sn-card.sn-critical { border: 1px solid rgba(136, 32, 44, 0.6);  }
-.media-keys-osd.sp-osd { padding: 13px 24px 13px 20px; margin-bottom: 12px; spacing: 15px; border-radius: 999px; border: 1px solid rgba(31, 83, 78, 0.2); background-color: rgba(240, 247, 243, 0.97); box-shadow: none; font-family: Inter, sans-serif; color: #12312d;  }
+.media-keys-osd.sp-osd { padding: 13px 24px 13px 20px; margin-bottom: 12px; spacing: 15px; border-radius: 999px; border: 1px solid rgba(31, 83, 78, 0.2); background-color: rgba(244, 249, 246, 0.97); box-shadow: none; font-family: Inter, sans-serif; color: #12312d;  }
 .media-keys-osd.sp-osd StIcon { icon-size: 24px; color: #884d20;  }
 .media-keys-osd.sp-osd StLabel { font-size: 11pt; font-weight: 600; color: #12312d;  }
 .media-keys-osd.sp-osd .level { min-width: 210px; -barlevel-height: 6px; -barlevel-background-color: rgba(31, 83, 78, 0.2); -barlevel-active-background-color: #854b23; -barlevel-amplify-color: #88202c; color: #593e22;  }
 .media-keys-osd.sp-osd .sp-num { min-width: 30px; text-align: right; margin: 0; font-size: 11.5pt; color: #884d20;  }
-.dialog.sp-dialog { padding: 24px; border-radius: 22px; border: 1px solid rgba(31, 83, 78, 0.2); background-color: rgba(240, 247, 243, 0.97); box-shadow: none; font-family: Inter, sans-serif; color: #12312d;  }
+.dialog.sp-dialog { padding: 24px; border-radius: 22px; border: 1px solid rgba(31, 83, 78, 0.2); background-color: rgba(244, 249, 246, 0.97); box-shadow: none; font-family: Inter, sans-serif; color: #12312d;  }
 .end-session-dialog.sp-dialog { min-width: 0;  }
 .dialog.sp-dialog .message-dialog-title { font-family: "URW Gothic", Inter, sans-serif; font-size: 19pt; font-weight: normal; color: #172b28;  }
 .dialog.sp-dialog .message-dialog-description { font-size: 11pt; color: #1d4f4a;  }
@@ -92,11 +92,15 @@
 .sp-choice { spacing: 9px;  }
 .end-session-dialog.sp-dialog .dialog-list .dialog-list-title { color: #885920; background-color: rgba(208, 131, 77, 0.14); border-radius: 11px;  }
 .end-session-dialog.sp-dialog .dialog-content-box { spacing: 14px; margin-bottom: 22px; margin-top: 2px;  }
-.dialog.sp-dialog .run-dialog-entry, .dialog.sp-dialog .prompt-dialog-password-entry { padding: 10px 14px; border-radius: 12px; background-color: rgba(248, 251, 250, 0.67); border: 1px solid rgba(31, 83, 78, 0.22);  }
+.dialog.sp-dialog .run-dialog-entry, .dialog.sp-dialog .prompt-dialog-password-entry { padding: 10px 14px; border-radius: 12px; background-color: rgba(250, 252, 251, 0.67); border: 1px solid rgba(31, 83, 78, 0.22);  }
 .dialog.sp-dialog .run-dialog-entry:focus, .dialog.sp-dialog .prompt-dialog-password-entry:focus { border: 1px solid #854b23;  }
 .sa-main { width: 330px; padding: 4px 16px 4px 4px; margin-right: 14px; border-right: 1px solid rgba(31, 83, 78, 0.14); font-family: Inter, sans-serif;  }
 .sa-title { font-family: "URW Gothic", Inter, sans-serif; font-size: 15pt; color: #172b28; padding: 2px 0 6px 8px;  }
 .sa-scroll { height: 330px;  }
+.sa-scroll StScrollBar { min-width: 4px; width: 4px;  }
+.sa-scroll StScrollBar StBin#trough { background-color: transparent;  }
+.sa-scroll StScrollBar StButton#vhandle { background-color: rgba(208, 131, 77, 0.38); border-radius: 2px;  }
+.sa-scroll StScrollBar StButton#vhandle:hover { background-color: #854b23;  }
 .sa-list { spacing: 2px; padding-right: 6px;  }
 .sa-head { font-size: 9.5pt; font-weight: 600; color: #874b21; padding: 10px 0 3px 8px;  }
 .sa-row { spacing: 6px;  }
@@ -113,7 +117,7 @@
 .menu.sarovar-menu, .sarovar-menu { border: 0; border-right: 1px solid rgba(31, 83, 78, 0.14); border-radius: 0; padding: 0; margin: 0; box-shadow: 6px 0 40px rgba(18, 48, 45, 0.171);  }
 .sarovar-menu .popup-menu-content { padding: 0; margin: 0; border-radius: 0; background: none;  }
 .sarovar-main { padding: 28px 18px 16px 18px; spacing: 16px;  }
-.sarovar-search { min-height: 30px; padding: 8px 16px; border-radius: 12px; font-size: 11pt; color: #12312d; background-color: rgba(218, 235, 226, 0.77); border: 1px solid rgba(31, 83, 78, 0.2); caret-color: #854b23; selection-background-color: #b5714a;  }
+.sarovar-search { min-height: 30px; padding: 8px 16px; border-radius: 12px; font-size: 11pt; color: #12312d; background-color: rgba(228, 240, 234, 0.77); border: 1px solid rgba(31, 83, 78, 0.2); caret-color: #854b23; selection-background-color: #b5714a;  }
 .sarovar-search:focus { border: 1px solid rgba(133, 75, 35, 0.55);  }
 .sarovar-search StLabel { color: #286d66;  }
 .sarovar-search-icon { color: #286d66; padding-right: 10px;  }
@@ -133,24 +137,24 @@
 .sarovar-head { font-family: Inter, sans-serif; font-size: 8.5pt; font-weight: 600; color: #874b21; padding: 12px 12px 4px 12px;  }
 .sarovar-open { width: 6px; height: 6px; border-radius: 3px; background-color: #854b23; margin-right: 4px;  }
 .sarovar-choice { padding: 6px 12px 6px 38px;  }
-.sarovar-clock-time { font-family: "URW Gothic"; font-size: 93pt; font-weight: normal; color: #eef7ef; letter-spacing: -5px; }
+.sarovar-clock-time { font-family: "URW Gothic"; font-size: 93pt; font-weight: normal; color: #f0f5f2; letter-spacing: -5px; }
 .sarovar-clock-date { font-family: "URW Gothic"; font-size: 16pt; font-weight: normal; color: #f3cdb6; padding-left: 4px; }
 .sarovar-agenda { padding: 10px 0 0 0; spacing: 3px; }
 .sarovar-event { spacing: 11px; }
-.sarovar-event-time { font-size: 11pt; color: #a9c9c0; }
-.sarovar-event-title { font-size: 11pt; font-weight: 500; color: #eef3ec; max-width: 330px; }
-.sarovar-connect { margin-left: 5px; font-size: 10.5pt; color: #eef3ec; padding: 6px 14px; border-radius: 11px; background-color: rgba(220,162,122,.20); border: 1px solid rgba(220,162,122,.45); }
+.sarovar-event-time { font-size: 11pt; color: #b1c1c0; }
+.sarovar-event-title { font-size: 11pt; font-weight: 500; color: #edf2f0; max-width: 330px; }
+.sarovar-connect { margin-left: 5px; font-size: 10.5pt; color: #edf2f0; padding: 6px 14px; border-radius: 11px; background-color: rgba(220,162,122,.20); border: 1px solid rgba(220,162,122,.45); }
 .sarovar-connect:hover { background-color: rgba(220,162,122,.38); }
 .sarovar-event-button { padding: 3px 12px 3px 5px; border-radius: 9px; }
-.sarovar-event-button:hover { background-color: rgba(238,243,236,.11); }
-.sarovar-card { border-radius: 18px; background-color: rgba(240, 247, 243, 0.97); border: 1px solid rgba(208, 131, 77, 0.38); padding: 0;  }
+.sarovar-event-button:hover { background-color: rgba(237,242,240,.11); }
+.sarovar-card { border-radius: 18px; background-color: rgba(244, 249, 246, 0.97); border: 1px solid rgba(208, 131, 77, 0.38); padding: 0;  }
 .sarovar-card-box { width: 370px; padding: 14px 18px 10px 18px; spacing: 9px;  }
 .sarovar-card-title { font-family: "URW Gothic"; font-size: 16pt; font-weight: normal; color: #112e2b;  }
 .sarovar-card-time { font-size: 11pt; color: #884720;  }
 .sarovar-card-meta { font-size: 10pt; color: #286d66;  }
 .sarovar-card-text { font-size: 10.5pt; color: #19433f;  }
 .sarovar-card-foot { spacing: 10px; padding-top: 6px;  }
-.sarovar-join { font-size: 10.5pt; font-weight: bold; color: #edf5f1; padding: 6px 16px; border-radius: 11px; background-color: #854b23; border: 1px solid #854b23;  }
+.sarovar-join { font-size: 10.5pt; font-weight: bold; color: #f2f8f5; padding: 6px 16px; border-radius: 11px; background-color: #854b23; border: 1px solid #854b23;  }
 .sarovar-join:hover { background-color: #884c20;  }
 .sarovar-card .popup-menu-content { background-color: transparent; border: 0; box-shadow: none; margin: 0; padding: 0;  }
 .sc-tile:active .sc-title, .sc-tile:active .sc-sub, .sc-tile:active .sc-tile-icon, .sc-tile:active .sc-more, .sc-tile:active .sc-more StIcon, .sc-seg-item:active, .sc-seg-item:active StLabel, .sc-seg-item:active StIcon, .sn-icon, .sn-icon StIcon { color: #ffffff; }

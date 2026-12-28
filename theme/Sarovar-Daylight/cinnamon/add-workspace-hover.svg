@@ -20,7 +20,7 @@
   <sodipodi:namedview
      id="base"
      pagecolor="#172b28"
-     bordercolor="#d4e8de"
+     bordercolor="#e0eee7"
      borderopacity="1.0"
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
@@ -84,7 +84,7 @@
        style="fill:#f6f9f8;fill-opacity:1;opacity:0.5" />
     <rect
        rx="6"
-       style="opacity:1;fill:#e5f1eb;fill-opacity:1;stroke:#172b28;stroke-width:0;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       style="opacity:1;fill:#ecf5f0;fill-opacity:1;stroke:#172b28;stroke-width:0;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
        id="rect3812"
        width="37"
        height="198"

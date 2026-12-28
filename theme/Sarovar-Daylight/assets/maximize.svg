@@ -23,7 +23,7 @@
   <sodipodi:namedview
      id="base"
      pagecolor="#172b28"
-     bordercolor="#d4e8de"
+     bordercolor="#e0eee7"
      borderopacity="1.0"
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
@@ -75,7 +75,7 @@
              id="g4287">
             <path
                id="path4289"
-               style="fill:#f3f8f5;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:1.14285719"
+               style="fill:#f5faf8;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:1.14285719"
                d="m 563.58759,-119.38766 c 349.0926,0 632.09311,283.00097 632.09311,632.098 0,349.09852 -283.00051,632.09906 -632.09311,632.09906 -349.10297,0 -632.104441,-283.00054 -632.104441,-632.09906 0,-349.09703 283.001471,-632.098 632.104441,-632.098"
                inkscape:connector-curvature="0"
                inkscape:export-xdpi="90"

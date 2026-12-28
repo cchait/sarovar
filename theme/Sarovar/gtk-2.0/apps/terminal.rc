@@ -14,7 +14,7 @@ style "terminal_menubar"
 
 style "terminal_notebook" = "dark"
 {
-	fg[ACTIVE] = mix (0.8, "#dee7e1", "#dee7e1")
+	fg[ACTIVE] = mix (0.8, "#d6af94", "#d6af94")
 
 	engine "murrine" { 
 	}
@@ -22,11 +22,11 @@ style "terminal_notebook" = "dark"
 
 style "terminal_scrollbar" = "scrollbar"
 {
-	bg[NORMAL]        = "#190f09"
-	bg[PRELIGHT]      = shade(1.08, "#190f09")
-	bg[ACTIVE]        = shade(0.94, "#190f09")
+	bg[NORMAL]        = "#120b07"
+	bg[PRELIGHT]      = shade(1.08, "#120b07")
+	bg[ACTIVE]        = shade(0.94, "#120b07")
 	bg[SELECTED]      = shade(1.0, @selected_bg_color)
-	bg[INSENSITIVE]   = "#190f09"
+	bg[INSENSITIVE]   = "#120b07"
 
 	engine "murrine" {
 	}
@@ -34,8 +34,8 @@ style "terminal_scrollbar" = "scrollbar"
 
 style "terminal_screen"
 {
-	text[NORMAL] = "#dee7e1"
-	base[NORMAL] = "#2b1b10"
+	text[NORMAL] = "#d6af94"
+	base[NORMAL] = "#20140c"
 
 	TerminalScreen::background-darkness = 0.95
 }

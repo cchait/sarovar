@@ -20,7 +20,7 @@
      inkscape:showpageshadow="2"
      inkscape:pageopacity="0.0"
      inkscape:pagecheckerboard="0"
-     inkscape:deskcolor="#d3dfd7"
+     inkscape:deskcolor="#d6dcdc"
      showgrid="false"
      inkscape:zoom="20.29089"
      inkscape:cx="22.078874"
@@ -42,7 +42,7 @@
        fill="#a0643d"
        rx="12.458"
        ry="13.000001"
-       style="fill:#030c0b;fill-opacity:1;stroke:#ffffff;stroke-width:1;stroke-opacity:0.15;marker:none"
+       style="fill:#030808;fill-opacity:1;stroke:#ffffff;stroke-width:1;stroke-opacity:0.15;marker:none"
        id="rect2" />
     <rect
        width="20"
@@ -62,7 +62,7 @@
        fill="#f8f7f7"
        rx="10"
        ry="10"
-       style="fill:#e4ebe6;fill-opacity:1;stroke:none;stroke-width:1;marker:none"
+       style="fill:#e5eae8;fill-opacity:1;stroke:none;stroke-width:1;marker:none"
        id="rect6" />
   </g>
 </svg>

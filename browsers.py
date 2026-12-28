@@ -4,8 +4,8 @@ Firefox: two style files and one line in user.js, in each profile. Chrome: build
 import base64, glob, io, json, os, re, shutil, sys
 H = os.path.expanduser('~'); D = os.path.dirname(os.path.realpath(__file__)); SKY = D + '/sky'; TAG = '/* sarovar-theme */'
 PREF = 'user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true); // sarovar-theme\n'
-DARK = dict(frame='#061d1c', bar='#0b2a29', field='#051918', text='#eef3ec', soft='#a9c4bc', line='rgba(169,220,207,.16)', tab='#134240', acc='#dca27a', menu='#0b2a29')
-LIGHT = dict(frame='#d5e5dd', bar='#edf4ee', field='#ffffff', text='#123633', soft='#3f635d', line='rgba(18,72,67,.18)', tab='#ffffff', acc='#a45a34', menu='#f7faf6')
+DARK = dict(frame='#061314', bar='#0b1b1e', field='#051011', text='#edf2f0', soft='#b0bdbc', line='rgba(182,207,206,.16)', tab='#112a2d', acc='#dca27a', menu='#0b1b1e')
+LIGHT = dict(frame='#d9e1e0', bar='#eef3f0', field='#ffffff', text='#102426', soft='#2d3f41', line='rgba(17,45,49,.18)', tab='#ffffff', acc='#a45a34', menu='#f7f9f8')
 def pic(n, w):
     try: from PIL import Image
     except ImportError: return open(f'{SKY}/sarovar-{n}.jpg', 'rb').read()

@@ -1,6 +1,6 @@
 # Sarovar
 
-A lotus-lake look for the Cinnamon desktop: deep teal, copper and rose.
+A lotus-lake look for the Cinnamon desktop: deep ink-teal, copper and rose.
 
 [![The Sarovar desktop at night](docs/img/preview.jpg)](https://cchait.github.io/sarovar/)
 
@@ -30,9 +30,11 @@ Run it as your normal user. It offers to install any missing fonts and base icon
 
 - **Bar and menu:** one slim bar on the left. Your pinned apps, favourites and tray items stay. The lotus opens a full-height frosted menu. Its search finds apps (typos are fine), settings pages, folders, files and power actions, and works out sums. Clicking an open app goes to it; right-click for another window or to add or remove a favourite. With two screens, each gets a bar.
 - **Clock:** a large desktop clock with your next events. Click **Connect Google Calendar** below it to sign in through your system's Online Accounts; click an event for its details.
-- **Theme and icons:** apps, windows, notifications and calendar, plus 86 icon designs. Other apps use Papirus.
+- **Theme and icons:** apps, windows, notifications and calendar, plus 86 icon designs. Well-known apps keep their own logo on a Sarovar tile; other apps use Papirus.
 - **Terminal:** a separate "Sarovar" profile for GNOME Terminal, and an optional prompt showing folder, git branch and command time. With the prompt, each new terminal opens on the lotus lake at that hour, with a fortune if `fortune` is installed.
 - **Living wallpaper:** the lake at dawn, day, dusk and moonlight, fading with sunrise and sunset. Times are estimated from your time zone; for your exact place run `python3 ~/.local/share/sarovar-theme/sky.py --place LATITUDE LONGITUDE`.
+- **Fonts on websites and in apps:** when a site or app asks for a font you don't have (Segoe UI, Roboto, Georgia…), a close modern one stands in. After installing more fonts, run `python3 ~/.local/share/sarovar-theme/fonts.py on` so the real ones are used.
+- **Window buttons:** copper rings with a clear sign for minimise, maximise and close.
 - **Files:** about 300 file types drawn in the same palette as the folders, rounder buttons and roomier rows.
 - **Control panel:** Wi-Fi, Bluetooth, sound, microphone, brightness, battery and music in one frosted popup; other tray icons tuck behind an arrow. The bar shows a sign while an app is using the microphone and while Do Not Disturb is on. Headphone battery shows when the headphones report it.
 - **Calendar popup:** the next two weeks at a glance, with a Join button for Meet, Zoom and Teams calls. An entry that sits in two calendars shows once. Add more Google accounts by right-clicking the desktop clock → Calendar accounts…

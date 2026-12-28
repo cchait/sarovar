@@ -77,7 +77,7 @@ class SarovarControl extends Applet.Applet {
         both(); this._on(global.settings, "changed::enabled-applets", both);       // the switch always shows what is really there
         this.settings.bind("second-bar", "secondBar", () => this._second());
         this._power = new Battery.Power((s) => this._battery(s));
-        this.menu.connect("open-state-changed", (m, open) => { if (open) { this._pane = ""; this._refresh(); } else this._drop("live"); });
+        this.menu.connect("open-state-changed", (m, open) => { if (open) { this._pane = ""; this._refresh(); } else this._drop("live"); this._aside(); });
         Frost.enable();
         this.settings.bind("cards", "cards", () => this._cards()); this._cards();
         this.settings.bind("popups", "popups", () => this._popups()); this._popups();
@@ -221,11 +221,21 @@ class SarovarControl extends Applet.Applet {
         this._cals = (this._cals || []).filter(c => { if (!c.dead && alive(c.applet)) return true; this._drop(c.tag); return false; });
         for (let cal of every(CAL)) {
             let c = this._cals.find(k => k.actor === cal.actor);
-            if (!c) { c = { applet: cal, actor: cal.actor, to: 255 }; this._cals.push(c); let tag = c.tag = "cal" + cal.instance_id; this._drop(tag); this._on(cal.menu, "open-state-changed", (m, open) => { if (open) this._calSync(); }, tag); this._on(cal.actor, "notify::hover", () => { if (this.fadeClock) this._clock(); }, tag); this._on(cal.actor, "destroy", () => { c.dead = true; }, tag); }
+            if (!c) { c = { applet: cal, actor: cal.actor, to: 255 }; this._cals.push(c); let tag = c.tag = "cal" + cal.instance_id; this._drop(tag); this._on(cal.menu, "open-state-changed", (m, open) => { if (open) this._calSync(); this._aside(); }, tag); this._on(cal.actor, "notify::hover", () => { if (this.fadeClock) this._clock(); }, tag); this._on(cal.actor, "destroy", () => { c.dead = true; }, tag); }
             let to = seen && lm.findMonitorIndexForActor(cal.actor) === on && !cal.actor.hover && !cal.menu.isOpen ? 0 : 255;
             if (c.to === to) continue;
             c.to = to; cal.actor.ease({ opacity: to, duration: 220, mode: Clutter.AnimationMode.EASE_OUT_QUAD });
         }
+    }
+    // The big desktop clock fades out while one of our pop-ups lies over it.
+    _aside() {
+        if (this._asideT) return;
+        this._asideT = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 30, () => {
+            this._asideT = 0; let def = DeskletManager.definitions.find(d => d.desklet && d.desklet._uuid === "sarovar-clock@sarovar"), big = def && def.desklet.actor; if (!big) return false;
+            let box = a => { let [x, y] = a.get_transformed_position(), [w, h] = a.get_transformed_size(); return [x, y, x + w, y + h]; }, b = box(big);
+            let over = [this, ...every(CAL)].some(p => { if (!p.menu || !p.menu.isOpen) return false; let m = box(p.menu.actor); return m[0] < b[2] && m[2] > b[0] && m[1] < b[3] && m[3] > b[1]; });
+            big.ease({ opacity: over ? 0 : 255, duration: over ? 120 : 220, mode: Clutter.AnimationMode.EASE_OUT_QUAD }); return false;
+        });
     }
     _second() { Util.spawn(["/usr/bin/python3", this._path + "/secondbar.py", this.secondBar ? "on" : "off"]); }
 
@@ -532,8 +542,9 @@ class SarovarControl extends Applet.Applet {
     on_applet_removed_from_panel() {
         try { this._focus.stop(); this._dayCss(true); } catch (e) { global.logError(e); }      // whatever happens, the rest must still be put away
         this._gone = true; this._power.destroy(); if (this._syncP) { this._syncP.force_exit(); this._syncP = null; }
-        for (let k of ["_timer", "_clockT", "_briT", "_tick", "_sunT", "_cssT", "_syncT"]) if (this[k]) { GLib.source_remove(this[k]); this[k] = 0; }
+        for (let k of ["_timer", "_clockT", "_briT", "_tick", "_sunT", "_cssT", "_syncT", "_asideT"]) if (this[k]) { GLib.source_remove(this[k]); this[k] = 0; }
         for (let t of new Set(this._sigs.map(s => s[2]))) this._drop(t);
+        { let def = DeskletManager.definitions.find(d => d.desklet && d.desklet._uuid === "sarovar-clock@sarovar"); if (def) { def.desklet.actor.remove_all_transitions(); def.desklet.actor.opacity = 255; } }
         for (let h of this._holds.values()) h.release();
         for (let c of this._cals || []) if (!c.dead) { c.actor.remove_all_transitions(); c.actor.opacity = 255; }
         this._screens.destroy(); this._guestsOff(); for (let m of this._mends || []) m.drop(); this._mends = [];

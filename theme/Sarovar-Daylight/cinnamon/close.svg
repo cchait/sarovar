@@ -34,8 +34,8 @@
      gridtolerance="10.0"
      objecttolerance="10.0"
      borderopacity="1.0"
-     bordercolor="#d4e8de"
-     pagecolor="#e9f3ee"
+     bordercolor="#e0eee7"
+     pagecolor="#eef6f2"
      id="base"
      showgrid="true"
      inkscape:zoom="22.627416"
@@ -58,7 +58,7 @@
      inkscape:bbox-nodes="true"
      inkscape:snap-bbox-edge-midpoints="true"
      inkscape:pagecheckerboard="0"
-     inkscape:deskcolor="#e9f3ee"><inkscape:grid
+     inkscape:deskcolor="#eef6f2"><inkscape:grid
        type="xygrid"
        id="grid11246"
        empspacing="5"

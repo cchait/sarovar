@@ -39,7 +39,9 @@ def make():
         im.putdata([c.setdefault(p, flip(*p[:3])[0] + (p[3],)) if p[3] else p for p in (im.get_flattened_data() if hasattr(im, 'get_flattened_data') else im.getdata())]); im.save(f)
     for f in glob.glob(B + '/**/*.svg', recursive=True):
         if os.path.basename(f).startswith('touch'): continue
-        t = open(f, errors='replace').read(); open(f, 'w').write(css(t))
+        t = open(f, errors='replace').read(); t = css(t)
+        if re.search(r'/sv-(close|\w+-h)(-h)?\.svg$', f): t = re.sub(r'(fill:none;stroke:)#\w+', r'\1#ffffff', t)      # the sign on a filled window button
+        open(f, 'w').write(t)
     for f in glob.glob(B + '/gtk-2.0/**/*rc*', recursive=True) + glob.glob(B + '/gtk-2.0/**/*.rc', recursive=True):
         if os.path.isfile(f): t = open(f).read(); open(f, 'w').write(css(t))
     for f in glob.glob(B + '/gtk-*/*.css'):
