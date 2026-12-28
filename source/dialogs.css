@@ -1,0 +1,54 @@
+/* ---- Questions ("Delete?", "Empty trash?") and other small dialogs, with the normal window frame or their own ---- */
+messagedialog, messagedialog.background, messagedialog.csd.background { background-color: #0b2a29; background-image: none; color: #dfeae4; }
+messagedialog .titlebar, messagedialog .titlebar:not(headerbar) { background-image: none; background-color: #0b2a29; border: none; box-shadow: none; min-height: 28px; }
+messagedialog .dialog-vbox { min-width: 400px; }
+messagedialog .dialog-vbox > box:first-child { padding: 18px 22px 8px; }
+messagedialog .dialog-vbox > box:first-child > image { padding: 14px; margin: 0 6px 0 0; border-radius: 999px; background-color: rgba(220,162,122,.13); color: #dca27a; }
+messagedialog .message-area label { color: #a9c4bc; }
+messagedialog .message-area label:first-child { color: #f3f7f2; }
+messagedialog .dialog-action-box { padding: 10px 14px 16px; }
+dialog .dialog-action-area button, messagedialog .dialog-action-area button, messagedialog.csd .dialog-action-area button,
+messagedialog.csd .dialog-action-area button:first-child, messagedialog.csd .dialog-action-area button:last-child {
+  min-height: 24px; min-width: 76px; padding: 7px 18px; margin: 0 5px; border-radius: 11px; outline-style: none; background-image: none; box-shadow: none; text-shadow: none;
+  border: 1px solid rgba(169,220,207,.20); background-color: rgba(169,220,207,.09); color: #e4ece7; }
+dialog .dialog-action-area button:hover, messagedialog .dialog-action-area button:hover, messagedialog.csd .dialog-action-area button:hover { background-color: rgba(169,220,207,.18); border-color: rgba(169,220,207,.32); color: #ffffff; }
+dialog .dialog-action-area button:active, messagedialog .dialog-action-area button:active { background-color: rgba(169,220,207,.26); }
+dialog .dialog-action-area button:focus, messagedialog .dialog-action-area button:focus, messagedialog.csd .dialog-action-area button:focus { border-color: #dca27a; box-shadow: 0 0 0 2px rgba(220,162,122,.26); }
+dialog .dialog-action-area button.suggested-action, messagedialog .dialog-action-area button:last-child, messagedialog.csd .dialog-action-area button:last-child, messagedialog .dialog-action-area button.suggested-action { background-color: #b5714a; border-color: #c6825a; color: #ffffff; }
+dialog .dialog-action-area button.suggested-action:hover, messagedialog .dialog-action-area button:last-child:hover, messagedialog.csd .dialog-action-area button:last-child:hover { background-color: #c47f57; border-color: #dca27a; }
+dialog .dialog-action-area button.destructive-action, messagedialog .dialog-action-area button.destructive-action, messagedialog.csd .dialog-action-area button.destructive-action { background-color: #a94858; border-color: #c4606f; color: #ffffff; }
+dialog .dialog-action-area button.destructive-action:hover, messagedialog .dialog-action-area button.destructive-action:hover { background-color: #bb5566; }
+dialog .dialog-action-area button:disabled, messagedialog .dialog-action-area button:disabled { opacity: .5; }
+/* ---- Reminders, from the calendar service: it opens as small as its contents allow, so its contents ask for room ---- */
+.evolution-alarm-notify-window.background, .evolution-alarm-notify-window flowbox { background-color: #0b2a29; background-image: none; }
+.evolution-alarm-notify-window paned { min-width: 540px; }
+.evolution-alarm-notify-window paned > scrolledwindow { border: none; box-shadow: none; background-color: #072120; border-radius: 12px; margin: 12px 14px 6px; }
+.evolution-alarm-notify-window paned > scrolledwindow:first-child { min-height: 150px; }
+.evolution-alarm-notify-window paned > scrolledwindow:last-child { min-height: 96px; margin: 6px 14px 8px; }
+.evolution-alarm-notify-window paned > separator { min-height: 1px; background-image: none; background-color: transparent; }
+.evolution-alarm-notify-window treeview.view { background-color: transparent; color: #dfeae4; -GtkTreeView-vertical-separator: 12; -GtkTreeView-horizontal-separator: 14; }
+.evolution-alarm-notify-window treeview.view:hover { background-color: rgba(143,211,182,.08); }
+.evolution-alarm-notify-window treeview.view:selected, .evolution-alarm-notify-window treeview.view:selected:focus, .evolution-alarm-notify-window treeview.view:selected:backdrop { background-image: none; background-color: rgba(220,162,122,.24); color: #ffffff; }
+.evolution-alarm-notify-window textview, .evolution-alarm-notify-window textview text { background-color: transparent; color: #c5d8d1; caret-color: transparent; }
+.evolution-alarm-notify-window textview { padding: 10px 14px; }
+.evolution-alarm-notify-window flowbox { padding: 4px 10px 12px; }
+.evolution-alarm-notify-window flowboxchild { padding: 2px 4px; background: none; outline-style: none; }
+.evolution-alarm-notify-window flowbox button { min-height: 24px; padding: 6px 16px; border-radius: 11px; outline-style: none; background-image: none; box-shadow: none; text-shadow: none; border: 1px solid rgba(169,220,207,.20); background-color: rgba(169,220,207,.09); color: #e4ece7; }
+.evolution-alarm-notify-window flowbox button:hover { background-color: rgba(169,220,207,.18); border-color: rgba(169,220,207,.32); color: #ffffff; }
+.evolution-alarm-notify-window flowbox button:focus { border-color: #dca27a; box-shadow: 0 0 0 2px rgba(220,162,122,.26); }
+.evolution-alarm-notify-window flowbox button:disabled { opacity: .5; }
+.evolution-alarm-notify-window flowboxchild:nth-child(4) button { background-color: #b5714a; border-color: #c6825a; color: #ffffff; }
+.evolution-alarm-notify-window flowboxchild:nth-child(4) button:hover { background-color: #c47f57; border-color: #dca27a; }
+.evolution-alarm-notify-window flowbox combobox button.combo { border-radius: 11px; }
+.evolution-alarm-notify-window flowbox button { margin: 0 3px; }
+/* ---- Message strips inside a window ("Empty Trash", "Restore Selected Items") ---- */
+.background infobar, .background infobar.info, .background infobar.question, .background infobar.warning, .background infobar.error { background-image: none; background-color: #0f3432; border: none; border-bottom: 1px solid rgba(169,220,207,.12); box-shadow: inset 3px 0 #dca27a; color: #dfeae4; }
+.background infobar.warning, .background infobar.error { background-color: #33262a; box-shadow: inset 3px 0 #c4606f; }
+.background infobar > revealer > box { padding: 5px 10px; background: none; border: none; box-shadow: none; }
+.background infobar label, .background infobar .label, .background infobar:backdrop label, .background infobar .label:backdrop { color: #dfeae4; }
+.background infobar button, .background infobar button:backdrop, .background infobar button:focus { min-height: 22px; padding: 5px 14px; margin: 0 3px; border-radius: 10px; outline-style: none; background-image: none; box-shadow: none; border: 1px solid rgba(169,220,207,.20); background-color: rgba(169,220,207,.09); color: #e4ece7; }
+.background infobar button:hover { background-color: rgba(169,220,207,.18); border-color: rgba(169,220,207,.32); color: #ffffff; }
+.background infobar button:active { background-color: rgba(169,220,207,.26); color: #ffffff; }
+.background infobar button:focus { border-color: #dca27a; }
+.background infobar button:disabled, .background infobar button:disabled:backdrop { opacity: .5; }
+messagedialog.background .dialog-action-area.dialog-action-area > button.text-button:first-child, messagedialog.background .dialog-action-area.dialog-action-area > button.text-button:last-child, messagedialog.background .dialog-action-area.dialog-action-area > button.text-button { border-radius: 11px; }

@@ -1,0 +1,23 @@
+.menu.sarovar-menu, .sarovar-menu { border: 0; border-right: 1px solid rgba(169,220,207,.14); border-radius: 0; padding: 0; margin: 0; box-shadow: 6px 0 40px rgba(0,0,0,.45); }
+.sarovar-menu .popup-menu-content { padding: 0; margin: 0; border-radius: 0; background: none; }
+.sarovar-main { padding: 28px 18px 16px 18px; spacing: 16px; }
+.sarovar-search { min-height: 30px; padding: 8px 16px; border-radius: 12px; font-size: 11pt; color: #eef3ec; background-color: rgba(18,66,62,.55); border: 1px solid rgba(169,220,207,.20); caret-color: #dca27a; selection-background-color: #b5714a; }
+.sarovar-search:focus { border: 1px solid rgba(220,162,122,.55); }
+.sarovar-search StLabel { color: #8fb0a8; }
+.sarovar-search-icon { color: #8fb0a8; padding-right: 10px; }
+.sarovar-list { spacing: 2px; }
+.sarovar-row { border-radius: 11px; padding: 7px 12px; border: 0; background: none; }
+.sarovar-row:selected { background-gradient-direction: horizontal; background-gradient-start: rgba(220,162,122,.24); background-gradient-end: rgba(220,162,122,.06); }
+.sarovar-row-box { spacing: 15px; }
+.sarovar-row-label { font-family: Inter, sans-serif; font-weight: 500; letter-spacing: 0.1px; color: #dfeae4; }
+.sarovar-row:selected .sarovar-row-label { font-family: Inter, sans-serif; font-weight: 500; letter-spacing: 0.1px; color: #dfeae4; }
+.sarovar-all-icon { color: #dca27a; }
+.sarovar-empty { color: #8fb0a8; padding: 14px; }
+.sarovar-foot { border-top: 1px solid rgba(169,220,207,.16); padding: 14px 6px 0 14px; spacing: 4px; }
+.sarovar-user { font-family: Inter, sans-serif; font-size: 10.5pt; font-weight: 500; color: #cfe0d9; }
+.sarovar-foot-button { padding: 9px; border-radius: 11px; color: #a9c4bc; background: none; border: 0; }
+.sarovar-foot-button:hover, .sarovar-foot-button:focus { background-color: rgba(220,162,122,.20); color: #ffffff; }
+.sarovar-row-sub { font-family: Inter, sans-serif; font-size: 8.5pt; color: #9dbab1; }
+.sarovar-head { font-family: Inter, sans-serif; font-size: 8.5pt; font-weight: 600; color: #e3b08c; padding: 12px 12px 4px 12px; }
+.sarovar-open { width: 6px; height: 6px; border-radius: 3px; background-color: #dca27a; margin-right: 4px; }
+.sarovar-choice { padding: 6px 12px 6px 38px; }

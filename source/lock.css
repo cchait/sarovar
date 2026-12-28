@@ -1,0 +1,29 @@
+
+/* ===== Sarovar: lock screen ===== */
+/* the stock lock screen paints the wallpaper under a 70% black veil; hide that pair and show the night lake instead */
+.csstage stack { background-image: url("../assets/lock.png"); background-size: cover; background-position: center; background-repeat: no-repeat; }
+.csstage stack > image { opacity: 0; }
+.csstage .clock { color: #eef7ef; text-shadow: none; }
+.csstage .unlockbox { font-family: "URW Gothic"; font-size: 23px; color: #eef7ef; text-shadow: none; }
+.csstage .framedimage { border: 1px solid rgba(243,205,182,.55); border-radius: 16px; padding: 6px; background-color: rgba(3,22,21,.6); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.csstage .passwordentry { font-family: Inter, sans-serif; font-size: 15px; min-height: 28px; min-width: 250px; padding: 8px 18px; border-radius: 24px; color: #eef3ec; caret-color: #dca27a;
+  background-color: rgba(6,33,31,.78); border: 1px solid rgba(169,220,207,.26); box-shadow: none; }
+.csstage .passwordentry:hover { background-color: rgba(10,43,41,.85); border-color: rgba(169,220,207,.40); box-shadow: none; }
+.csstage .passwordentry:focus, .csstage .passwordentry:hover:focus, .csstage .passwordentry:active, .csstage .passwordentry:active:focus { border-color: #dca27a; box-shadow: none; }
+.csstage .passwordentry:backdrop { color: #dca27a; }
+.csstage .passwordentry progress { border-color: #dca27a; margin: 0 18px; }
+.csstage .transparentbutton { border-radius: 24px; padding: 9px; background-color: rgba(6,33,31,.78); border: 1px solid rgba(169,220,207,.26); box-shadow: none; }
+.csstage .transparentbutton image { color: #dfeae4; }
+.csstage .transparentbutton:hover, .csstage .transparentbutton:focus, .csstage .transparentbutton:hover:focus { background-color: rgba(220,162,122,.26); border-color: #dca27a; box-shadow: none; }
+.csstage .transparentbutton:disabled image { color: #5f857c; }
+.csstage .auth-message { font-family: Inter, sans-serif; font-size: 14px; color: #f2aeb5; }
+.csstage .caps-message { font-family: Inter, sans-serif; font-size: 14px; color: #f3d2aa; }
+.csstage .toppanel { background-image: none; background-color: rgba(6,33,31,.55); border-color: rgba(169,220,207,.16); }
+.csstage .audiopanel { border-radius: 0 0 14px 0; }
+.csstage .infopanel { border-radius: 0 0 0 14px; }
+.csstage .notificationwidget, .csstage .powerwidget { font-family: Inter, sans-serif; font-weight: 500; text-shadow: none; color: #cfe0d9; }
+.csstage .trackname { font-family: "URW Gothic"; font-size: 16px; text-shadow: none; }
+.csstage .albumartist { font-family: Inter, sans-serif; font-size: 12px; text-shadow: none; color: #a9c9c0; }
+/* fingerprint message: the label is unnamed, so it is reached by its place. The symbol is sized to fit, so with no words it shrinks to nothing. */
+@keyframes sarovar-breathe { from { background-image: url("../assets/touch-dim.svg"); } to { background-image: url("../assets/touch.svg"); } }
+.csstage .unlockbox > box:last-child > label:last-child { font-family: Inter, sans-serif; font-size: 16px; font-weight: 500; color: #fbeee4; padding: 78px 0 4px 0; min-height: 22px; background-image: url("../assets/touch.svg"); background-repeat: no-repeat; background-position: center top; background-size: contain; animation: sarovar-breathe 1.6s ease-in-out infinite alternate; }

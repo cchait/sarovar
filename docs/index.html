@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Sarovar theme</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Sarovar is a free lotus-lake look for the Cinnamon desktop on Linux: bar, menu, windows, icons, terminal and a wallpaper that follows the sun.">
+<meta property="og:title" content="Sarovar, a lotus lake for your Cinnamon desktop"><meta property="og:description" content="Deep teal, copper and rose. Bar, menu, windows, icons, terminal and a wallpaper that follows the sun."><meta property="og:type" content="website">
+<meta property="og:url" content="https://cchait.github.io/sarovar/"><meta property="og:image" content="https://cchait.github.io/sarovar/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Questrial&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#061c1c;--deep:#041414;--panel:#0b2a29;--ink:#eef3ec;--soft:#a9c4bc;--copper:#dca27a;--rose:#e3a3ad;--line:rgba(169,220,207,.16)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Questrial,"URW Gothic",Inter,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.2vw,50px)}h3{font-size:24px}p{margin:.7em 0 0;max-width:62ch;color:var(--soft)}a{color:var(--copper)}img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(5vw,18px)}.band{padding-block:clamp(56px,8vw,120px)}
+:focus-visible{outline:2px solid var(--copper);outline-offset:3px;border-radius:8px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:14px;text-decoration:none;font:600 16px Inter,sans-serif;border:1px solid var(--line);background:rgba(6,28,28,.6);color:var(--ink);cursor:pointer}.btn:hover{border-color:var(--copper)}
+.btn.main{background:#a8633d;border-color:#c6825a;color:#fff}.btn.main:hover{background:#b5714a}
+.hero{position:relative;min-height:min(100svh,1000px);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:#04161a}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:0;transition:opacity 1.4s}.hero>img.on{opacity:1}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(4,20,20,.94),rgba(4,20,20,.35) 45%,rgba(4,20,20,.05) 70%)}
+.hero>div,.hero>nav{position:relative;z-index:1;width:100%}
+nav{display:flex;justify-content:flex-end;gap:8px 26px;flex-wrap:wrap;padding-block:20px}nav a{color:#fff;text-decoration:none;padding:10px 0;font-size:15px;text-shadow:0 1px 8px #0008}nav a:hover{color:var(--copper)}
+.foot{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end;justify-content:space-between;padding-bottom:44px}
+h1{font-size:clamp(60px,7.6vw,120px);letter-spacing:-.02em}.foot p{color:#dce8e2;font-size:19px;max-width:34ch;margin:10px 0 22px}.row{display:flex;flex-wrap:wrap;gap:12px}
+.sky{display:flex;gap:4px;padding:5px;border-radius:18px;background:rgba(4,20,20,.72);border:1px solid var(--line)}
+.sky button{min-height:44px;padding:0 16px;border:0;border-radius:13px;background:none;color:var(--soft);font:15px Inter,sans-serif;cursor:pointer}.sky button[aria-pressed=true]{background:rgba(220,162,122,.28);color:#fff}
+.shot{border-radius:16px;border:1px solid var(--line);box-shadow:0 24px 70px rgba(0,0,0,.45);width:100%}
+.lead{margin-top:clamp(28px,4vw,52px)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(48px,7vw,104px)}.two:nth-of-type(odd){grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.two:nth-of-type(odd) .pic{order:-1}
+.close{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.13fr);gap:28px;margin-top:40px;align-items:start}.close h3{margin-top:18px}
+.cmp{position:relative;margin-top:36px;border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1920/1200;--x:50%}.cmp img{position:absolute;inset:0;width:100%;height:100%}.cmp img+img{clip-path:inset(0 0 0 var(--x))}
+.cmp i{position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:var(--copper);pointer-events:none}.cmp i::after{content:"";position:absolute;top:50%;left:-17px;width:36px;height:36px;margin-top:-18px;border-radius:50%;background:#a8633d;border:2px solid #fff;box-sizing:border-box}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}.cmp:focus-within{outline:2px solid var(--copper);outline-offset:3px}
+ul{list-style:none;margin:36px 0 0;padding:0;columns:3 280px;column-gap:48px}li{break-inside:avoid;padding:0 0 22px;color:var(--soft)}li b{display:block;color:var(--ink);font-weight:600}
+.lake{background:var(--deep)}.inst{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.code{position:relative;margin-top:24px;background:#020d0d;border:1px solid var(--line);border-radius:16px;overflow:hidden}pre{margin:0;padding:24px;overflow-x:auto;font:15px/1.9 "JetBrains Mono",ui-monospace,monospace;color:#dfeae4}.code .btn{margin:0 0 20px 24px;min-height:44px}
+.facts{margin:0}.facts dt{color:var(--copper);font-weight:600}.facts dd{margin:2px 0 18px;color:var(--soft)}
+footer{border-top:1px solid var(--line);padding-block:40px;font-size:15px}
+@media(max-width:820px){.two,.two:nth-of-type(odd),.close,.inst{grid-template-columns:minmax(0,1fr)}.two .pic{order:-1}.hero>img{object-position:50% 30%}.sky{width:100%}.sky button{flex:1;padding:0 6px}nav{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero>img{transition:none}}
+</style></head><body>
+<header class="hero" id="top">
+<img src="img/moon.webp" alt="" class="on" data-s="moon"><img alt="" data-s="dawn"><img alt="" data-s="day"><img alt="" data-s="dusk">
+<nav class="wrap" aria-label="Page"><a href="#look">The look</a><a href="#light">Dark and light</a><a href="#install">Install</a><a href="https://github.com/cchait/sarovar">GitHub</a></nav>
+<div class="wrap foot"><div><h1>Sarovar</h1><p>A lotus lake for your Cinnamon desktop, in deep teal, copper and rose. Free and open source.</p>
+<div class="row"><a class="btn main" href="#install">Install it</a><a class="btn" href="https://github.com/cchait/sarovar">View on GitHub</a></div></div>
+<div class="sky" role="group" aria-label="Wallpaper by time of day"><button data-t="dawn" aria-pressed="false">Dawn</button><button data-t="day" aria-pressed="false">Day</button><button data-t="dusk" aria-pressed="false">Dusk</button><button data-t="moon" aria-pressed="true">Moon</button></div></div>
+</header><main>
+<section class="band wrap" id="look"><h2>The whole desktop, drawn as one place</h2><p>Sarovar means lake. The wallpaper moves from dawn to moonlight with the sun where you live, and everything on top of it shares the same palette.</p>
+<img class="shot lead" src="img/hero.webp" width="1920" height="1200" alt="The Sarovar desktop at night: a lotus in front of the moon, a slim bar on the left, and a large clock with the next three events">
+<div class="two"><div><h3>One menu that finds things</h3><p>The lotus opens a tall frosted menu. Search finds apps even with typos, plus settings, folders and files. It also works out sums.</p></div><img class="shot pic" loading="lazy" src="img/menu.webp" width="1920" height="1200" alt="The frosted menu open on the left, listing favourite apps"></div>
+<div class="two"><div><h3>A terminal worth opening</h3><p>Each new terminal opens on the lake at that hour. An optional prompt shows the folder, git branch and how long a command took.</p></div><img class="shot pic" loading="lazy" src="img/terminal.webp" width="1920" height="1200" alt="A terminal window showing a pixel-art lotus and a greeting, over the dawn wallpaper"></div>
+<div class="two"><div><h3>Files with their own drawings</h3><p>About 300 file types are drawn in the same colours as the folders, with rounder buttons and roomier rows.</p></div><img class="shot pic" loading="lazy" src="img/files.webp" width="1920" height="1200" alt="The file manager with teal folders and matching document icons, over the dusk wallpaper"></div>
+<div class="two"><div><h3>Alt+Tab you can read</h3><p>Large live previews. Keep Alt held and type to jump to a window by name.</p></div><img class="shot pic" loading="lazy" src="img/switcher.webp" width="1920" height="1200" alt="The window switcher showing three large previews"></div>
+<div class="close"><div><img class="shot" loading="lazy" src="img/crop-control.webp" width="520" height="380" alt="Control panel with Wi-Fi, Bluetooth, night light, focus and power modes"><h3>One control panel</h3><p>Wi-Fi, Bluetooth, sound, brightness, battery and music in a single pop-up.</p></div>
+<div><img class="shot" loading="lazy" src="img/crop-calendar.webp" width="780" height="500" alt="Calendar with a list of coming events beside the month"><h3>The next two weeks at a glance</h3><p>Add your Google calendars, and join Meet, Zoom or Teams calls with one button.</p></div></div>
+</section>
+<section class="lake band" id="light"><div class="wrap"><h2>Dark by default, light when you want it</h2><p>Drag across the picture. Switch by hand, or let it follow sunrise and sunset.</p>
+<div class="cmp"><img loading="lazy" src="img/menu.webp" alt="The dark version of the menu and desktop"><img loading="lazy" src="img/light-menu.webp" alt="The light version of the same view"><i></i><input id="cmp" type="range" min="0" max="100" value="12" aria-label="Compare dark and light"></div>
+</div></section>
+<section class="band wrap"><h2>And the small things</h2><ul>
+<li><b>Workspace overview</b>A grid with the lake behind it, and names you can click to change.</li><li><b>Notifications</b>Frosted cards with the app name, time and clear buttons.</li><li><b>Focus</b>Dims everything but your window, silences alerts and counts down on the clock.</li>
+<li><b>Icons and pointers</b>86 app icons and 35 mouse pointers, all drawn for this theme.</li><li><b>Browsers and VS Code</b>Matching colours for Firefox, Chrome and VS Code.</li><li><b>Lock screen</b>A night version of the lake, with your clock.</li>
+<li><b>Startup and login</b>Optional lotus screens for both, installed separately.</li><li><b>Touchpad swipes</b>Optional three-finger gestures for workspaces and windows.</li><li><b>Soft sounds</b>Five quiet sounds, with one switch to turn them off.</li></ul>
+<div class="close" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))"><img class="shot" loading="lazy" src="img/spaces.webp" width="1920" height="1200" alt="Workspace overview: a grid of four named workspaces over the dusk wallpaper"><img class="shot" loading="lazy" src="img/lock.webp" width="1920" height="1200" alt="Lock screen: a password field inside a thin moon ring above a lotus on still water"></div></section>
+<section class="lake band" id="install"><div class="wrap inst"><div><h2>Install it in a minute</h2><p>Run this as your normal user. It asks before changing anything, and offers to install missing fonts and icons.</p>
+<div class="code"><pre id="cmd">git clone --depth 1 https://github.com/cchait/sarovar.git
+cd sarovar
+./install.sh</pre><button class="btn" id="copy">Copy</button></div><p>Prefer a file? <a href="https://github.com/cchait/sarovar/releases/latest">Download the latest release</a>.</p></div>
+<dl class="facts"><dt>You need</dt><dd>Cinnamon 6.6 or newer, on X11.</dd><dt>Tested on</dt><dd>One Ubuntu laptop so far, so treat it as a beta. Reports from other computers are very welcome.</dd><dt>Changed your mind?</dt><dd>Run <code>./uninstall.sh</code>. Your previous settings come back. The optional startup and login screens have their own remove commands.</dd><dt>Something off?</dt><dd><a href="https://github.com/cchait/sarovar/issues">Open an issue</a> with a screenshot.</dd></dl></div></section>
+</main><footer class="wrap">Shared under the GNU GPL v3. Built on <a href="https://github.com/EliverLara/Nordic">Nordic</a> by Eliver Lara and <a href="https://github.com/linuxmint/cinnamon">Cinnamon</a> by the Linux Mint team. Screenshots use made-up files and events.</footer>
+<script>{
+const $=s=>[...document.querySelectorAll(s)];
+$('.sky button').forEach(b=>b.onclick=()=>{const t=b.dataset.t,im=$('.hero>img').find(i=>i.dataset.s===t);
+ $('.sky button').forEach(x=>x.setAttribute('aria-pressed',x===b));const show=()=>{if(b.getAttribute('aria-pressed')==='true')$('.hero>img').forEach(i=>i.classList.toggle('on',i===im))};
+ if(im.src)show();else{im.onload=show;im.src='img/'+t+'.webp'}});
+const r=document.getElementById('cmp'),set=()=>r.parentNode.style.setProperty('--x',r.value+'%');r.oninput=set;set();
+const c=document.getElementById('copy');c.onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById('cmd').textContent);c.textContent='Copied'}catch{c.textContent='Select and copy the text'}setTimeout(()=>c.textContent='Copy',2000)};
+}</script></body></html>

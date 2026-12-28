@@ -1,0 +1,104 @@
+# Sarovar startup screen. The lake is the login picture, so the open lotus carries straight on into it.
+LAST = 39;  RIPPLES = 30;
+W = Window.GetWidth();  H = Window.GetHeight();
+S = W / 1920;  if (H / 1200 > S) S = H / 1200;            # fill the screen like the login picture does
+OX = Math.Int((W - 1920 * S) / 2);  OY = Math.Int((H - 1200 * S) / 2);
+mode = Plymouth.GetMode();
+leaving = 0;  if (mode == "shutdown" || mode == "reboot") leaving = 1;
+
+Window.SetBackgroundTopColor(0.008, 0.063, 0.067);
+Window.SetBackgroundBottomColor(0.008, 0.05, 0.047);
+
+fun load(name) {
+    local.i = Image(name);
+    if (i && (S > 1.01 || S < 0.99)) i = i.Scale(Math.Int(i.GetWidth() * S), Math.Int(i.GetHeight() * S));
+    return i;
+}
+fun place(sprite, x, y, z) { sprite.SetPosition(OX + Math.Int(x * S), OY + Math.Int(y * S), z); }
+
+lake = Sprite(load("lake.png"));        place(lake, 0, 0, -10);
+glow = Sprite(load("glow.png"));        place(glow, 630, 215, -5);   glow.SetOpacity(0);
+for (n = 0; n <= LAST; n++) bloom[n] = load("lotus-" + n + ".png");
+for (n = 0; n < RIPPLES; n++) ring[n] = load("ripple-" + n + ".png");
+ripple = Sprite();                      place(ripple, 510, 953, 0);
+lotus = Sprite();                       place(lotus, 820, 840, 5);
+
+tick = 0;  shown = -1;  wave = -1;
+if (leaving) { shown = LAST;  lotus.SetImage(bloom[LAST]); } else { lotus.SetImage(bloom[0]); }
+
+# about 50 calls a second
+fun refresh() {
+    global.tick = global.tick + 1;
+    local.p = (global.tick - 5) / 95;                      # open in two seconds: many computers show this screen only briefly
+    if (leaving) p = 1 - global.tick / 60;                 # and closes a little faster
+    if (p < 0) p = 0;  if (p > 1) p = 1;
+    local.n = Math.Int(p * LAST + 0.5);
+    if (n != global.shown) { global.shown = n;  lotus.SetImage(bloom[n]); }
+    if (global.tick % 4 == 0) glow.SetOpacity(p * (0.62 + 0.38 * Math.Sin(global.tick / 42)));
+    if (global.tick % 3 == 0) {
+        local.w = Math.Int(global.tick / 3) % 58;          # a ring spreads, then the water rests
+        if (w < RIPPLES) { global.wave = w;  ripple.SetImage(ring[w]);  ripple.SetOpacity(1); }
+        else if (global.wave >= 0) { global.wave = -1;  ripple.SetOpacity(0); }
+    }
+}
+Plymouth.SetRefreshFunction(refresh);
+
+# ---- words: messages from the system, disk checks, updates ----
+note = Sprite();  hint = Sprite();
+fun write(sprite, text, y, size, r, g, b) {
+    local.i = Image.Text(text, r, g, b, 1, "Ubuntu " + size);
+    sprite.SetImage(i);
+    sprite.SetPosition(Math.Int((W - i.GetWidth()) / 2), OY + Math.Int(y * S), 50);
+    sprite.SetOpacity(1);
+}
+fun starts(text, head) {
+    for (local.k = 0; head.CharAt(k); k++) if (text.CharAt(k) != head.CharAt(k)) return 0;
+    return 1;
+}
+fun after(text, from, stop) {                              # the piece of text from a position up to a character
+    local.out = "";
+    for (local.k = from; text.CharAt(k) && text.CharAt(k) != stop; k++) out = out + text.CharAt(k);
+    return out;
+}
+fun message(text) {
+    if (starts(text, "fsckd-cancel-msg:")) text = after(text, 17, "");
+    global.said = text;
+    if (text == "") note.SetOpacity(0); else write(note, text, 1118, 12, 0.74, 0.83, 0.79);
+}
+fun unmessage(text) { if (text == global.said) note.SetOpacity(0); }
+fun status(text) {
+    if (!starts(text, "fsckd:")) return;
+    local.disks = after(text, 6, ":");  local.k = 7;
+    while (text.CharAt(k) && text.CharAt(k) != ":") k++;
+    if (disks == "0") hint.SetOpacity(0);
+    else write(hint, "Checking your disk: " + after(text, k + 1, ".") + "%", 1084, 13, 0.96, 0.87, 0.82);
+}
+fun updating(percent) { write(hint, "Installing updates: " + percent + "%.  Please keep the computer on.", 1084, 13, 0.96, 0.87, 0.82); }
+Plymouth.SetDisplayMessageFunction(message);
+Plymouth.SetHideMessageFunction(unmessage);
+Plymouth.SetUpdateStatusFunction(status);
+Plymouth.SetSystemUpdateFunction(updating);
+
+# ---- disk password or a question, inside the ring ----
+box = Sprite(load("field.png"));  place(box, 780, 540, 60);  box.SetOpacity(0);
+dot = load("dot.png");  title = Sprite();  typed = Sprite();
+for (n = 0; n < 24; n++) { dots[n] = Sprite(dot);  place(dots[n], 960 - 6, 560, 61);  dots[n].SetOpacity(0); }
+fun ask(prompt, count) {
+    write(title, prompt, 492, 14, 1, 0.97, 0.95);  title.SetZ(60);
+    box.SetOpacity(1);  typed.SetOpacity(0);
+    if (count > 24) count = 24;
+    for (local.k = 0; k < 24; k++) {
+        if (k < count) { place(dots[k], 960 - count * 6.5 + k * 13, 560, 61);  dots[k].SetOpacity(1); } else dots[k].SetOpacity(0);
+    }
+}
+fun question(prompt, text) {
+    ask(prompt, 0);
+    if (text != "") { write(typed, text, 554, 13, 0.96, 0.87, 0.82);  typed.SetZ(61); }
+}
+fun normal() {
+    box.SetOpacity(0);  title.SetOpacity(0);  typed.SetOpacity(0);
+    for (local.k = 0; k < 24; k++) dots[k].SetOpacity(0);
+}
+Plymouth.SetDisplayPasswordFunction(ask);
+Plymouth.SetDisplayQuestionFunction(question);
+Plymouth.SetDisplayNormalFunction(normal);

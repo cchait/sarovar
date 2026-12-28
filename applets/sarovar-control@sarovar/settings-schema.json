@@ -1,0 +1,11 @@
+{"glass":{"type":"scale","description":"Panel tint (lower is more see-through)","default":0.55,"min":0.3,"max":1,"step":0.05},
+"hide-bar-clock":{"type":"switch","description":"Hide the small bar clock while the big desktop clock is in view","default":false},
+"tidy":{"type":"switch","description":"Tuck tray icons behind the arrow","default":true},
+"cards":{"type":"switch","description":"Frosted notification cards (off brings back Cinnamon's own)","default":true},
+"popups":{"type":"switch","description":"Frosted volume, brightness and shutdown pop-ups","default":true},
+"agenda":{"type":"switch","description":"List what is coming up in the calendar pop-up","default":true},
+"daylight":{"type":"combobox","description":"Look","default":"off","options":{"Night lake (dark)":"off","Daylight (light)":"on","Daylight from sunrise to sunset":"sun"}},
+"focus-minutes":{"type":"spinbutton","description":"Length of a focus session","default":25,"min":5,"max":120,"step":5,"units":"minutes"},
+"sounds":{"type":"switch","description":"Soft bells for alerts, volume and the charger","default":true},
+"focus-keep":{"type":"generic","default":""},
+"second-bar":{"type":"switch","description":"Side bar on the second screen too","default":false}}

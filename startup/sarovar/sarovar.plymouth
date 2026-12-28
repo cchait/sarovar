@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Sarovar
+Description=A lotus opens on a night lake while the computer starts
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/sarovar
+ScriptFile=/usr/share/plymouth/themes/sarovar/sarovar.script

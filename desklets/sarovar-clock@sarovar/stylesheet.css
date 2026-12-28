@@ -1,0 +1,20 @@
+.sarovar-clock-time { font-family: "URW Gothic"; font-size: 93pt; font-weight: normal; color: #eef7ef; letter-spacing: -5px; }
+.sarovar-clock-date { font-family: "URW Gothic"; font-size: 16pt; font-weight: normal; color: #f3cdb6; padding-left: 4px; }
+.sarovar-agenda { padding: 10px 0 0 0; spacing: 3px; }
+.sarovar-event { spacing: 11px; }
+.sarovar-event-time { font-size: 11pt; color: #a9c9c0; }
+.sarovar-event-title { font-size: 11pt; font-weight: 500; color: #eef3ec; max-width: 330px; }
+.sarovar-connect { margin-left: 5px; font-size: 10.5pt; color: #eef3ec; padding: 6px 14px; border-radius: 11px; background-color: rgba(220,162,122,.20); border: 1px solid rgba(220,162,122,.45); }
+.sarovar-connect:hover { background-color: rgba(220,162,122,.38); }
+.sarovar-event-button { padding: 3px 12px 3px 5px; border-radius: 9px; }
+.sarovar-event-button:hover { background-color: rgba(238,243,236,.11); }
+.sarovar-card { border-radius: 18px; background-color: rgba(6,29,28,.96); border: 1px solid rgba(220,162,122,.38); padding: 0; }
+.sarovar-card-box { width: 370px; padding: 14px 18px 10px 18px; spacing: 9px; }
+.sarovar-card-title { font-family: "URW Gothic"; font-size: 16pt; font-weight: normal; color: #eef7ef; }
+.sarovar-card-time { font-size: 11pt; color: #f3cdb6; }
+.sarovar-card-meta { font-size: 10pt; color: #8fb0a8; }
+.sarovar-card-text { font-size: 10.5pt; color: #cfe0d9; }
+.sarovar-card-foot { spacing: 10px; padding-top: 6px; }
+.sarovar-join { font-size: 10.5pt; font-weight: bold; color: #072120; padding: 6px 16px; border-radius: 11px; background-color: #dca27a; border: 1px solid #dca27a; }
+.sarovar-join:hover { background-color: #ecbd9b; }
+.sarovar-card .popup-menu-content { background-color: transparent; border: 0; box-shadow: none; margin: 0; padding: 0; }
